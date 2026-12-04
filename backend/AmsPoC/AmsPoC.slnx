@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Ams.Api/Ams.Api.csproj" />
+  <Project Path="Ams.Contracts/Ams.Contracts.csproj" />
+  <Project Path="Ams.Modules.AcademicStructureAndSync/Ams.Modules.AcademicStructureAndSync.csproj" />
+  <Project Path="Ams.Modules.AttendanceManagement/Ams.Modules.AttendanceManagement.csproj" />
+  <Project Path="Ams.Modules.AuthenticationAndUserManagement/Ams.Modules.AuthenticationAndUserManagement.csproj" />
+  <Project Path="Ams.Modules.ReportingAndAnalytics/Ams.Modules.ReportingAndAnalytics.csproj" />
+  <Project Path="Ams.Tests/Ams.Tests.csproj" />
+</Solution>

@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ams.Api\Ams.Api.csproj" />
+    <ProjectReference Include="..\Ams.Contracts\Ams.Contracts.csproj" />
+    <ProjectReference Include="..\Ams.Modules.AcademicStructureAndSync\Ams.Modules.AcademicStructureAndSync.csproj" />
+    <ProjectReference Include="..\Ams.Modules.AttendanceManagement\Ams.Modules.AttendanceManagement.csproj" />
+    <ProjectReference Include="..\Ams.Modules.AuthenticationAndUserManagement\Ams.Modules.AuthenticationAndUserManagement.csproj" />
+    <ProjectReference Include="..\Ams.Modules.ReportingAndAnalytics\Ams.Modules.ReportingAndAnalytics.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>
