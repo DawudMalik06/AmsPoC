@@ -1,5 +1,5 @@
 namespace Ams.Modules.AuthenticationAndUserManagement.Application.Ports;
 
-public interface IPasswordHasher {
+internal interface IPasswordHasher {
     bool Verify(string plain, string hash);
 }

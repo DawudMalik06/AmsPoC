@@ -17,5 +17,9 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
+
+  <ItemGroup>
+	<InternalsVisibleTo Include="Ams.Tests" />
+  </ItemGroup>
 	
 </Project>

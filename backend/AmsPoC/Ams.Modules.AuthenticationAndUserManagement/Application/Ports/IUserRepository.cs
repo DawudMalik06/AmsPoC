@@ -2,6 +2,6 @@ using Ams.Modules.AuthenticationAndUserManagement.Domain;
 
 namespace Ams.Modules.AuthenticationAndUserManagement.Application.Ports;
 
-public interface IUserRepository {
+internal interface IUserRepository {
     Task<User?> GetByEmailAsync(string email);
 }
