@@ -13,7 +13,8 @@ public sealed record SessionDto(
     short TeachingWeek,
     DateTimeOffset StartTime,
     DateTimeOffset EndTime,
-    bool IsCompleted);
+    bool IsCompleted
+);
 
 public sealed record ModuleDto(
     Guid ModuleOccurrenceId,
@@ -21,11 +22,13 @@ public sealed record ModuleDto(
     string ModuleTitle,
     string AcademicYear,
     string Semester,
-    string ModuleLeaderUniversityId);
+    string ModuleLeaderUniversityId
+);
 
 public sealed record CohortGroupDto(
     Guid TeachingGroupId,
-    string GroupName);
+    string GroupName
+);
 
 public sealed record CohortStudentDto(
     Guid StudentId,
@@ -33,7 +36,8 @@ public sealed record CohortStudentDto(
     string FullName,
     string Email,
     Guid? TeachingGroupId,
-    string? GroupName);
+    string? GroupName
+);
 
 public sealed record ModuleCohortDto(
     Guid ModuleOccurrenceId,
@@ -44,4 +48,5 @@ public sealed record ModuleCohortDto(
     string ModuleLeaderUniversityId,
     List<CohortGroupDto> TeachingGroups,
     List<CohortStudentDto> Students,
-    List<SessionDto> Sessions);
+    List<SessionDto> Sessions
+);

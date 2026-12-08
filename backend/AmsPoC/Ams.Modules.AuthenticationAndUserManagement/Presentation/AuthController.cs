@@ -14,7 +14,7 @@ public sealed class AuthController : ControllerBase {
         _useCase = useCase;
     }
 
-    [AllowAnonymous]
+    [AllowAnonymous] //skip jwt
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request) {
         var result = await _useCase.ExecuteAsync(request);
