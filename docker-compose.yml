@@ -19,7 +19,7 @@ services:
 
   api:
     build:
-      context: ./backend/AmsPoC
+      context: ./backend
       dockerfile: Dockerfile
     container_name: ams-api
     restart: unless-stopped

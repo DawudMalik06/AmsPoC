@@ -30,7 +30,9 @@ public sealed record SessionRegisterDto(
     List<SessionRegisterItemDto> Records
 );
 
-//ReasonCategory isnt exposed outside module, its statusvalues not needed (enum enforced in module)
+//no shared constants class for ReasonCategory
+//other modules don't branch on it unlike Prev/NewStatus
+//validation stays inside AttendanceManagement
 public sealed record AuditLogDto(
     Guid AuditLogId,
     Guid AttendanceRecordId,

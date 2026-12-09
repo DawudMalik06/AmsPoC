@@ -3,6 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ams.Modules.AcademicStructureAndSync.Infrastructure.Persistence;
 
+//IAcademicStructureQuery located in Ams.Contracts as it is a cross-module contract
+//queries AcademicDbContext directly
+//application/repository layers are intentionally omitted (unneccessary for read only module)
 internal sealed class EfAcademicStructureQuery : IAcademicStructureQuery {
     private readonly AcademicDbContext _db;
 
