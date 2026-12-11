@@ -46,8 +46,11 @@ internal sealed class EfAttendanceRepository : IAttendanceRepository {
     }
 
     public async Task SaveOverrideAsync(AttendanceRecord record, AttendanceAuditLog auditLog) {
-        _db.AttendanceRecords.Update(record);
+        if (_db.Entry(record).State == EntityState.Detached) {  //fallback for untracked (tracking handles updates automatically)
+            _db.AttendanceRecords.Update(record);
+        }
+
         _db.AttendanceAuditLogs.Add(auditLog);
-        await _db.SaveChangesAsync();
+        await _db.SaveChangesAsync();   //update and insert
     }
 }
