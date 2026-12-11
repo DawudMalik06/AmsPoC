@@ -14,5 +14,5 @@ internal sealed record IndicatorFlag(
     public const string CompliantStatus = "Compliant";
     public const string NonCompliantStatus = "NonCompliant";
     public const string EscalatedStatus = "Escalated";
-    public const string NoneStatus = "None";
+    public const string NoEscalationStatus = "None";
 }

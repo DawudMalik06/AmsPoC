@@ -118,7 +118,7 @@ internal sealed class GenerateModuleReportUseCase : IGenerateModuleReportUseCase
         //assuming compliant student as base
         var complianceStatus = IndicatorFlag.CompliantStatus;
         var compliant = true;
-        var escalationStatus = IndicatorFlag.NoneStatus;
+        var escalationStatus = IndicatorFlag.NoEscalationStatus;
         var escalated = false;
 
         foreach (var strategy in _strategies) {
@@ -282,7 +282,7 @@ internal sealed class GenerateModuleReportUseCase : IGenerateModuleReportUseCase
 
         if (!string.IsNullOrWhiteSpace(query.EscalationStatus)) {
             var escalation = query.EscalationStatus.Trim();
-            if (!EqualsIgnoreCase(escalation, IndicatorFlag.EscalatedStatus) && !EqualsIgnoreCase(escalation, IndicatorFlag.NoneStatus)) {
+            if (!EqualsIgnoreCase(escalation, IndicatorFlag.EscalatedStatus) && !EqualsIgnoreCase(escalation, IndicatorFlag.NoEscalationStatus)) {
                 throw new DomainValidationException("Invalid escalation status filter.");
             }
         }

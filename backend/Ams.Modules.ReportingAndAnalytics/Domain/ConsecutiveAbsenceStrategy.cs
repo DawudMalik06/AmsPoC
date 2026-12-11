@@ -9,6 +9,6 @@ internal sealed class ConsecutiveAbsenceStrategy : IAttendanceIndicatorStrategy 
             return new IndicatorFlag(IndicatorFlag.EscalationType, IndicatorFlag.EscalatedStatus, true, "No recorded engagement for two or more consecutive teaching weeks.");
         }
 
-        return new IndicatorFlag(IndicatorFlag.EscalationType, IndicatorFlag.NoneStatus, false, "No consecutive absence escalation triggered.");
+        return new IndicatorFlag(IndicatorFlag.EscalationType, IndicatorFlag.NoEscalationStatus, false, "No consecutive absence escalation triggered.");
     }
 }
