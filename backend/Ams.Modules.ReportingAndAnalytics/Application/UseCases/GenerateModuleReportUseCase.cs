@@ -28,6 +28,7 @@ internal sealed class GenerateModuleReportUseCase : IGenerateModuleReportUseCase
         }
 
         var attendanceRecords = await _attendanceQuery.GetByModuleAsync(query.ModuleOccurrenceId);
+        var (earliestSessionDate, latestSessionDate) = GetCompletedSessionDateBounds(cohort.Sessions);    //provides frontend ui constraints
         var filteredSessionsById = FilterCompletedSessionsByDate(cohort.Sessions, query.FromDate, query.ToDate);
         var recordsByStudent = GroupRecordsByStudent(attendanceRecords, filteredSessionsById);
 
@@ -59,6 +60,8 @@ internal sealed class GenerateModuleReportUseCase : IGenerateModuleReportUseCase
             cohort.AcademicYear,
             cohort.Semester,
             cohort.TeachingGroups,
+            earliestSessionDate,
+            latestSessionDate,
             BuildSummary(rows),
             rows
         );
@@ -137,6 +140,28 @@ internal sealed class GenerateModuleReportUseCase : IGenerateModuleReportUseCase
         return (complianceStatus, compliant, escalationStatus, escalated);
     }
 
+    private static (DateOnly? Earliest, DateOnly? Latest) GetCompletedSessionDateBounds(List<SessionDto> sessions) {
+        DateOnly? earliest = null;
+        DateOnly? latest = null;
+
+        foreach (var session in sessions) {     //future stop
+            if (!session.IsCompleted) {
+                continue;
+            }
+
+            var sessionDate = DateOnly.FromDateTime(session.StartTime.UtcDateTime);
+            if (!earliest.HasValue || sessionDate < earliest) {
+                earliest = sessionDate;
+            }
+
+            if (!latest.HasValue || sessionDate > latest) {
+                latest = sessionDate;
+            }
+        }
+
+        return (earliest, latest);
+    }
+
     private static Dictionary<Guid, SessionDto> FilterCompletedSessionsByDate(List<SessionDto> sessions, DateOnly? fromDate, DateOnly? toDate) {
         var filtered = new Dictionary<Guid, SessionDto>();
 
@@ -146,11 +171,11 @@ internal sealed class GenerateModuleReportUseCase : IGenerateModuleReportUseCase
             }
 
             var sessionDate = DateOnly.FromDateTime(session.StartTime.UtcDateTime);
-            if (fromDate.HasValue && sessionDate < fromDate.Value) {
+            if (fromDate.HasValue && sessionDate < fromDate) {
                 continue;
             }
 
-            if (toDate.HasValue && sessionDate > toDate.Value) {
+            if (toDate.HasValue && sessionDate > toDate) {
                 continue;
             }
 
@@ -181,7 +206,7 @@ internal sealed class GenerateModuleReportUseCase : IGenerateModuleReportUseCase
     }
 
     private static bool MatchesStudentFilter(CohortStudentDto student, Guid? teachingGroupId, string? searchTerm) {
-        if (teachingGroupId.HasValue && student.TeachingGroupId != teachingGroupId.Value) {
+        if (teachingGroupId.HasValue && student.TeachingGroupId != teachingGroupId) {
             return false;
         }
 
@@ -217,7 +242,7 @@ internal sealed class GenerateModuleReportUseCase : IGenerateModuleReportUseCase
         //weeks with no scheduled sessions break the streak
         foreach (var (week, state) in weekFlags) {
             if (!state.HasEngagement && state.HasAbsence) {
-                currentStreak = (previousDisengagedWeek.HasValue && week == previousDisengagedWeek.Value + 1) ? currentStreak + 1 : 1;
+                currentStreak = (week == previousDisengagedWeek + 1) ? currentStreak + 1 : 1;
 
                 previousDisengagedWeek = week;
                 if (currentStreak > maxStreak) {
@@ -269,7 +294,7 @@ internal sealed class GenerateModuleReportUseCase : IGenerateModuleReportUseCase
     }
 
     private static void ValidateFilters(ReportQuery query) {
-        if (query.FromDate.HasValue && query.ToDate.HasValue && query.FromDate.Value > query.ToDate.Value) {
+        if (query.FromDate > query.ToDate) {
             throw new DomainValidationException("From date cannot be after To date.");
         }
 

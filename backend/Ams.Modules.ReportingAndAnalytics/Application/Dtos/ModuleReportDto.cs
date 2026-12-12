@@ -37,6 +37,8 @@ public sealed record ModuleReportDto(
     string AcademicYear,
     string Semester,
     List<CohortGroupDto> TeachingGroups,
+    DateOnly? EarliestSessionDate,
+    DateOnly? LatestSessionDate,
     ModuleReportSummaryDto Summary,
     List<StudentReportRowDto> Students
 );
