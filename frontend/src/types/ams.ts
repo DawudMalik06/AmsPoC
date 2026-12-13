@@ -24,15 +24,6 @@ export type AttendanceStatus = keyof typeof STATUS_LABELS;
 export type OverridableStatus = Exclude<AttendanceStatus, 'NotRecorded'>; //BR20 - NotRecorded is excluded from the FR05 override
 export type OverrideReasonCategory = keyof typeof REASON_LABELS;
 
-//dropdown arrays
-export const OVERRIDABLE_STATUS_OPTIONS = (
-    Object.entries(STATUS_LABELS) as [AttendanceStatus, string][]
-).filter((entry): entry is [OverridableStatus, string] => entry[0] !== 'NotRecorded').map(([value, label]) => ({ value, label }));
-
-export const OVERRIDE_REASON_OPTIONS = (
-    Object.entries(REASON_LABELS) as [OverrideReasonCategory, string][]
-).map(([value, label]) => ({ value, label }));
-
 export interface AuthSession {
     token: string;
     userId: string;
@@ -96,7 +87,7 @@ export interface AttendanceRecordDto {
     updatedAt: string;
 }
 
-export interface OverridePayload { //overridRequest in backend
+export interface OverridePayload { //overrideRequest in backend
     newStatus: OverridableStatus;
     reasonCategory: OverrideReasonCategory;
     reasonExplanation: string | null;
