@@ -55,7 +55,7 @@ export function ComplianceBadge({ compliant }: { compliant: boolean }) {
 export function EscalationBadge({ escalated }: { escalated: boolean }) {
     return escalated ? (
         <span className="inline-flex items-center whitespace-nowrap rounded-full border border-amber-400 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-950">
-            ▲ Escalated
+            ⚠︎ Escalated
         </span>
     ) : (
         <span className="inline-flex items-center whitespace-nowrap rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
