@@ -78,7 +78,7 @@ export function LoginPage({ sessionMessage, onLoginSuccess }: LoginPageProps) {
 
                 {authError && (
                     <div role="alert" className="mb-5 flex items-center gap-2.5 rounded-md border border-dashed border-red-400 bg-red-50 px-4 py-3 text-base font-semibold text-red-900">
-                        ⚠ {authError}
+                        ⚠︎ {authError}
                     </div>
                 )}
 
