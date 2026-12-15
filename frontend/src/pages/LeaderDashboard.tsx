@@ -213,9 +213,10 @@ export function LeaderDashboard({ session, onUnauthorised }: LeaderDashboardProp
                             max={fromMaxDate}
                             value={draftFilters.fromDate}
                             aria-invalid={Boolean(dateError)}   //screen reader
-                            onChange={(e) =>
+                            onChange={(e) =>{
                                 setDraftFilters((prev) => ({ ...prev, fromDate: e.target.value }))
-                            }
+                                if (dateError) setDateError(null);  //clear error if changed
+                            }}
                             className={`rounded-md border px-3 py-2 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 ${
                                 dateError ? 'border-red-600 bg-red-50/40' : 'border-slate-400 bg-white'
                             }`}
@@ -233,9 +234,10 @@ export function LeaderDashboard({ session, onUnauthorised }: LeaderDashboardProp
                             max={maxSessionDate}
                             value={draftFilters.toDate}
                             aria-invalid={Boolean(dateError)}
-                            onChange={(e) =>
+                            onChange={(e) =>{
                                 setDraftFilters((prev) => ({ ...prev, toDate: e.target.value }))
-                            }
+                                if (dateError) setDateError(null);
+                            }}
                             className={`rounded-md border px-3 py-2 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 ${
                                 dateError ? 'border-red-600 bg-red-50/40' : 'border-slate-400 bg-white'
                             }`}
