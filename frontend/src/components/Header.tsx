@@ -17,7 +17,7 @@ export function Header({ session, onSignOut }: HeaderProps) {
                     <span className="font-bold text-slate-900">{title}</span>
                     <span className="text-slate-300" aria-hidden="true">|</span>
                     <span className="font-medium text-slate-700">{session.fullName}</span>
-                    <span className="rounded-full border border-sky-300 bg-sky-50 px-3 py-0.5 text-sm font-semibold text-sky-900">
+                    <span className="rounded-md border border-black bg-gray-100 px-3 py-0.5 text-sm font-semibold text-slate-900">
                         {roleLabel}
                     </span>
                 </div>
