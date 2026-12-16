@@ -15,7 +15,7 @@ public sealed class LoginTests {
         PasswordHash = "hashed-password"
     };
 
-    //Login (Happy Path), BR08
+    //Login (Happy Path)
     //verifies valid credentials check the bcrypt hash, generate a JWT and return AuthResultDto
     [Fact]
     public async Task Login_ValidCredentials_ReturnsTokenAndUserDetails() {

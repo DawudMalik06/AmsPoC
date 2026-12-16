@@ -44,7 +44,7 @@ builder.Services.AddCors(options => {
 
 var app = builder.Build();
 
-//exception mapping https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling?view=aspnetcore-10.0
+//exception mapping https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0&tabs=minimal-apis#exception-handler
 app.UseExceptionHandler(errorApp => {
     errorApp.Run(async context => {
         var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
